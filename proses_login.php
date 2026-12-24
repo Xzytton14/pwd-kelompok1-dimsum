@@ -3,7 +3,7 @@ session_start();
 require_once('koneksi.php');
 
 $username = trim($_POST['username'] ?? '');
-$password = trim($_POST['password'] ?? '');
+$password = $_POST['password'];
 
 $sql = 'SELECT id, nama_lengkap, username, password, role FROM users WHERE username = ?';
 $stmt = mysqli_prepare($koneksi, $sql);
