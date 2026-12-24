@@ -47,7 +47,7 @@
         .submit button {
             color: whitesmoke;
             background-color: #b10a0aec;
-            border: 2px rgb(160, 157, 157) solid;
+            border: 2px rgb(136, 4, 4) solid;
             width: 350px;
             height: 35px;
             border-radius: 10px;
@@ -86,7 +86,7 @@
                     </div>
                     <p>Sudah punya akun? <a href="login.php">Masuk disini</a></p><br>
                     <div class="submit">
-                    <button type="submit">Register</button>
+                        <button type="submit">Register</button>
                     </div>
                 </form>
             </div>
