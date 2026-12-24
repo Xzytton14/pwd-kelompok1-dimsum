@@ -65,30 +65,32 @@
     </style>
 </head>
 <body>
-    <header>
-        <h2>Buat Akunmu Disini</h2>
-    </header>
-    <main>
-        <div class="kartu-form">
-            <form action="proses_register.php" method="post">
-                <div class="kartu-input">
-                    <label for="nama">Nama Lengkap:</label><br>
-                    <input type="text" id="nama" name="nama" required><br><br>
-                </div>
-                <div class="kartu-input">
-                    <label for="username">Username:</label><br>
-                    <input type="text" id="username" name="username" required><br><br>
-                </div>
-                <div class="kartu-input">
-                    <label for="password">Password:</label><br>
-                    <input type="password" id="password" name="password" required><br>
-                </div>
-                <p>Sudah punya akun? <a href="login.php">Masuk disini</a></p><br>
-                <div class="submit">
-                <button type="submit">Register</button>
-                </div>
-            </form>
-        </div>
-    </main>
+    <div class="kartu-utama">
+        <header>
+            <h2>Buat Akunmu Disini</h2>
+        </header>
+        <main>
+            <div class="kartu-form">
+                <form action="proses_register.php" method="post">
+                    <div class="kartu-input">
+                        <label for="nama">Nama Lengkap:</label><br>
+                        <input type="text" id="nama" name="nama" required><br><br>
+                    </div>
+                    <div class="kartu-input">
+                        <label for="username">Username:</label><br>
+                        <input type="text" id="username" name="username" required><br><br>
+                    </div>
+                    <div class="kartu-input">
+                        <label for="password">Password:</label><br>
+                        <input type="password" id="password" name="password" required><br>
+                    </div>
+                    <p>Sudah punya akun? <a href="login.php">Masuk disini</a></p><br>
+                    <div class="submit">
+                    <button type="submit">Register</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
