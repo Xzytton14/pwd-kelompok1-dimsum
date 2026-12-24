@@ -69,7 +69,7 @@ session_start();
         .warning {
             background: #fdecea; 
             border-left: 4px solid #c0392b; 
-            height: 20px;
+            margin-bottom: 5px;
             padding: 10px;
         }
     </style>
