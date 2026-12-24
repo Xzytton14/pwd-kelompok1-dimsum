@@ -3,7 +3,7 @@ session_start();
 require_once('koneksi.php');
 
 $username = trim($_POST['username'] ?? '');
-$password = trim($_POST['password'] ?? '');
+$password = $_POST['password'];
 
 $sql = 'SELECT id, nama_lengkap, username, password, role FROM users WHERE username = ?';
 $stmt = mysqli_prepare($koneksi, $sql);
@@ -21,10 +21,15 @@ if ($user && password_verify($password, $user['password'])) {
     $_SESSION['username'] = $user['username'];
     $_SESSION['password'] = $user['password'];
     $_SESSION['role'] = $user['role'];
-    header('location: index.php');
-    exit();
-} else {
 
+    if ($_SESSION['role'] === 'pelanggan') {
+        header('location: indexP.php');
+        exit();
+    } else {
+        header('location: indexA.php');
+        exit();
+    }
+} else {
 $_SESSION['error'] = 'Username atau password salah';
 header('location: login.php');
 exit();
