@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('location: register.php');
     exit();
@@ -11,7 +13,7 @@ $password = $_POST['password'];
 $errors = array();
 
 if (empty($nama)) {
-    $errors[] = 'Nama harus diisi!';
+    $errors[] = 'Nama harus diisi';
 }
 
 if (empty($username)) {
@@ -50,10 +52,16 @@ if (empty($errors)) {
         $pesan_db = mysqli_error($koneksi);
     }
     mysqli_close($koneksi);
-    
+
     if ($berhasil) {
         header('location: login.php');
         exit();
     }
 }
+
+if (!empty($errors)) {
+        $_SESSION['errors'] = $errors;
+        header('location: register.php');
+        exit();
+    }
 ?>
