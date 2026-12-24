@@ -23,9 +23,10 @@ if ($user && password_verify($password, $user['password'])) {
     $_SESSION['role'] = $user['role'];
     header('location: index.php');
     exit();
-}
+} else {
 
 $_SESSION['error'] = 'Username atau password salah';
 header('location: login.php');
 exit();
+}
 ?>

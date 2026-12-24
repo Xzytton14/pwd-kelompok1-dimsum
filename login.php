@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +55,7 @@
         .submit button {
             color: whitesmoke;
             background-color: #b10a0aec;
-            border: 2px rgb(160, 157, 157) solid;
+            border: 2px rgb(136, 4, 4) solid;
             width: 350px;
             height: 35px;
             border-radius: 10px;
@@ -68,7 +71,12 @@
             font-size: 15px;
         }
 
-        
+        .warning {
+            background: #fdecea; 
+            border-left: 4px solid #c0392b; 
+            height: 20px;
+            padding: 10px;
+        }
     </style>
 </head>
 <body>
@@ -82,13 +90,19 @@
                 <form action="proses_login.php" method="post">
                     <div class="kartu-input">
                         <label for="user">Username:</label><br>
-                        <input type="text" id="user" name="username"><br><br>
+                        <input type="text" id="user" name="username" required><br><br>
                     </div>
                     <div class="kartu-input">
                         <label for="password">Password:</label><br>
-                        <input type="password" id="password" name="password"><br>
+                        <input type="password" id="password" name="password" required><br>
                     </div>
-                    <p>Belum punya akun? <a href="register.php">Buat akun disini</a></p><br>
+                    <p>Belum punya akun? <a href="register.php">Buat akun disini</a></p>
+                    <?php if (isset($_SESSION['error'])): ?>
+                    <div class="warning">
+                        <?= htmlspecialchars($_SESSION['error']); ?>
+                    </div>
+                    <?php unset($_SESSION['error']); ?>
+                    <?php endif; ?>
                     <div class="submit">
                         <button type="submit" name="login">Login</button>
                     </div>
