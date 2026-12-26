@@ -15,9 +15,11 @@
             </a>
         </div>
         <div class="kartu-sidebar">
-            <form action="proses_logout.php">
-                <i data-lucide="log-out"></i><br>
-                <span>Log-out</span>
+            <form action="proses_logout.php" method="post" onSubmit="return confirm('Apakah Anda yakin ingin logout?');">
+                <button type="submit">
+                    <i data-lucide="log-out"></i><br>
+                    <span>Logout</span>
+                </button>
             </form>
         </div>
     </div>
