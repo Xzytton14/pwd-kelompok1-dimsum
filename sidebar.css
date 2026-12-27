@@ -1,0 +1,43 @@
+body {
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+aside {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: brown;
+    height: 100vh;
+    width: 15vh;
+}
+
+.utama {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kartu-sidebar a,
+.kartu-sidebar button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    color: white;
+    background: none;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.kartu-sidebar a:hover,
+.kartu-sidebar button:hover {
+    background-color: rgb(134, 12, 12);
+}
