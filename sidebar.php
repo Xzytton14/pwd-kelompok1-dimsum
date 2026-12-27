@@ -4,20 +4,20 @@
     <div class="utama">
         <div class="kartu-sidebar">
             <a href="indexP.php">
-                <i data-lucide="home"></i><br>
+                <i data-lucide="home"></i>
                 <span>Home</span>
             </a>
         </div>
         <div class="kartu-sidebar">
             <a href="riwayat_pesanan.php">
-                <i data-lucide="receipt"></i><br>
+                <i data-lucide="receipt"></i>
                 <span>Riwayat</span>
             </a>
         </div>
         <div class="kartu-sidebar">
-            <form action="proses_logout.php" method="post" onSubmit="return confirm('Apakah Anda yakin ingin logout?');">
+            <form action="logout.php" method="post" onSubmit="return confirm('Apakah Anda yakin ingin logout?');">
                 <button type="submit">
-                    <i data-lucide="log-out"></i><br>
+                    <i data-lucide="log-out"></i>
                     <span>Logout</span>
                 </button>
             </form>
