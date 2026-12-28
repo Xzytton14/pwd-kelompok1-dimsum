@@ -3,7 +3,18 @@ session_start();
 require_once('koneksi.php');
 require_once('auth.php');
 
-$menu = mysqli_query($koneksi, 'SELECT * FROM menu ORDER BY kategori ASC');
+$search = trim($_GET['search'] ?? '');
+
+if ($search !== '') {
+    $cari = '%' . $search . '%';
+    $sql = 'SELECT * FROM menu WHERE nama_menu LIKE ? ORDER BY kategori ASC';
+    $stmt = mysqli_prepare($koneksi, $sql);
+    mysqli_stmt_bind_param($stmt, 's', $cari);
+    mysqli_stmt_execute($stmt);
+    $menu = mysqli_stmt_get_result($stmt);
+} else {
+    $menu = mysqli_query($koneksi, 'SELECT * FROM menu ORDER BY kategori ASC');
+}
 $daftar_menu = array();
 
 if ($menu) {
@@ -23,8 +34,8 @@ if ($menu) {
                     <p>Selamat Datang, <span class="nama"><?= htmlspecialchars($_SESSION['nama_lengkap']); ?></span>!</p>
                 </div>
                 <div class="searchbar">
-                    <form action="search.php" method="get" role="search">
-                        <input type="search" name="search">
+                    <form action="indexP.php" method="get" role="search">
+                        <input type="search" name="search" value="<?= htmlspecialchars($search ?? ''); ?>">
                         <button type="submit">Cari</button>
                     </form>
                 </div>
