@@ -10,7 +10,10 @@ aside {
     align-items: center;
     background-color: brown;
     height: 100vh;
-    width: 15vh;
+    width: 90px;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
 }
 
 .utama {

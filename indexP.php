@@ -13,9 +13,18 @@ if ($menu) {
 }
 ?>
 
-<link rel="stylesheet" href="menu.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Utama</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
 <body>
-    <div class="utama">
+    <?php require_once('sidebar.php'); ?>
+
+    <div class="konten-utama">
         <header>
             <div class="header-utama">
                 <div class="header-sekunder">
@@ -39,18 +48,10 @@ if ($menu) {
                 <?php else: ?>
                     <?php foreach ($daftar_menu as $item): ?>
                         <div class="kartu-menu">
-                            <div class="kartu-isi">
                             <img src="img/<?= htmlspecialchars($item['gambar']); ?>" alt="<?= htmlspecialchars($item['nama_menu']) ?>">
-                            </div> 
-                            <div class="kartu-isi">
                             <h3><?= htmlspecialchars($item['nama_menu']) ?></h3>
-                            </div>
-                            <div class="kartu-isi">
-                            <p><?= htmlspecialchars($item['kategori']) ?></p>    
-                            </div>
-                            <div class="kartu-isi">
+                            <p><?= htmlspecialchars($item['kategori']) ?></p>
                             <span>Rp. <?= number_format($item['harga']) ?></span>
-                            </div>
                         </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
@@ -58,3 +59,4 @@ if ($menu) {
         </main>
     </div>
 </body>
+</html>
