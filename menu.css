@@ -239,3 +239,46 @@ main {
     font-size: 17px;
     color: #b10a0aec;
 }
+
+.form-pesanan {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.field-pesanan {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field-pesanan label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #444;
+}
+
+.field-pesanan select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+}
+
+.btn-lanjut {
+    margin-top: 4px;
+    padding: 11px;
+    background-color: #b10a0aec;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-lanjut:hover {
+    background-color: #8f0808;
+}

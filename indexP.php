@@ -146,6 +146,22 @@ unset($_SESSION['error']);
                         <p>Total Harga</p>
                         <strong><?= $total_harga > 0 ? 'Rp. ' . number_format($total_harga, 0) : 'Rp. -'; ?></strong>
                     </div>
+
+                    <?php if (!empty($cart)): ?>
+                        <form action="proses_pesanan.php" method="post" class="form-pesanan">
+                            <div class="field-pesanan">
+                                <label for="nomor_meja">Nomor Meja</label>
+                                <select name="nomor_meja" id="nomor_meja" required>
+                                    <option value="">-- Pilih Meja --</option>
+                                    <?php for ($m = 1; $m <= 10; $m++): ?>
+                                        <option value="<?= $m; ?>">Meja <?= $m; ?></option>
+                                    <?php endfor; ?>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-lanjut">Lanjut ke Pembayaran</button>
+                        </form>
+                    <?php endif; ?>
                 </div>
             </section>
         </main>
