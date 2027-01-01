@@ -4,26 +4,26 @@ require_once('auth.php');
 
 $user_id = (int)($_SESSION['user_id'] ?? 0);
 
-    $sql = 'SELECT * FROM pesanan WHERE user_id = ? ORDER BY created_at DESC';
-    $stmt = mysqli_prepare($koneksi, $sql);
-    mysqli_stmt_bind_param($stmt, 'i', $user_id);
-    mysqli_stmt_execute($stmt);
-    $pesanan = mysqli_stmt_get_result($stmt);
+$sql = 'SELECT * FROM pesanan WHERE user_id = ? ORDER BY created_at DESC';
+$stmt = mysqli_prepare($koneksi, $sql);
+mysqli_stmt_bind_param($stmt, 'i', $user_id);
+mysqli_stmt_execute($stmt);
+$pesanan = mysqli_stmt_get_result($stmt);
 
 $daftar_pesanan = array();
-
 if ($pesanan) {
     while ($row = mysqli_fetch_assoc($pesanan)) {
         $daftar_pesanan[] = $row;
     }
 }
+
 $nama_pengguna = $_SESSION['nama_lengkap'] ?? $_SESSION['username'] ?? 'Pelanggan';
 $flash_error = $_SESSION['error'] ?? null;
 unset($_SESSION['error']);
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,6 +47,12 @@ unset($_SESSION['error']);
         </header>
 
         <main>
+            <?php if ($flash_error): ?>
+                <div class="warning">
+                    <p><?= htmlspecialchars($flash_error); ?></p>
+                </div>
+            <?php endif; ?>
+
             <?php if (empty($daftar_pesanan)): ?>
                 <div class="warning">
                     <h3>Belum Ada Riwayat Pesanan</h3>
