@@ -54,6 +54,7 @@ unset($_SESSION['error']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Pesanan</title>
     <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="riwayat.css">
 </head>
 <body>
     <?php require_once('sidebar.php'); ?>
@@ -84,7 +85,7 @@ unset($_SESSION['error']);
 
             <section class="rincian-item">
                 <h3>Rincian Item</h3>
-                <table border="1" cellpadding="10" cellspacing="0">
+                <table>
                     <thead>
                         <tr>
                             <th>No</th>
@@ -110,7 +111,7 @@ unset($_SESSION['error']);
 
                 <p><strong>Total Harga:</strong> Rp. <?= number_format((int)$data_pesanan['total_harga'], 0, ',', '.'); ?></p>
 
-                <button type="button" onclick="window.print()">Cetak Struk</button>
+                <button type="button" class="btn-cetak" onclick="window.print()">Cetak Struk</button>
             </section>
         </main>
     </div>

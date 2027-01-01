@@ -29,6 +29,7 @@ unset($_SESSION['error']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Pesanan</title>
     <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="riwayat.css">
 </head>
 <body>
     <?php require_once('sidebar.php'); ?>
@@ -59,7 +60,7 @@ unset($_SESSION['error']);
                     <p>Kamu belum pernah melakukan pesanan. <a href="indexP.php">Pesan menu sekarang</a>.</p>
                 </div>
             <?php else: ?>
-                <table border="1" cellpadding="10" cellspacing="0">
+                <table>
                     <thead>
                         <tr>
                             <th>No</th>
