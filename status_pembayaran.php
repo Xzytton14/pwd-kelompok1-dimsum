@@ -130,7 +130,11 @@ unset($_SESSION['error']);
 
                 <p><strong>Total Harga:</strong> Rp. <?= number_format((int)$data_pesanan['total_harga'], 0, ',', '.'); ?></p>
 
-                <button type="button" class="btn-cetak" onclick="window.print()">Cetak Struk</button>
+                <div class="aksi-pembayaran">
+                    <button type="button" class="btn-cetak" onclick="window.print()">Unduh Struk</button>
+                    <a href="riwayat_pesanan.php" class="btn-aksi btn-riwayat">Lihat Riwayat Pesanan</a>
+                    <a href="indexP.php" class="btn-aksi btn-beranda">Kembali ke Beranda</a>
+                </div>
             </section>
         </main>
     </div>
