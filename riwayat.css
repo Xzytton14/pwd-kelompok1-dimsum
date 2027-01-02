@@ -1,4 +1,78 @@
-.info-pesanan {
+main {
+    display: block;
+    padding: 20px;
+}
+
+.nav-kembali {
+    padding: 0 12px 12px;
+}
+
+.nav-kembali a {
+    color: #b10a0aec;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-kembali a:hover {
+    text-decoration: underline;
+}
+
+.status-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.status-banner h2 {
+    margin: 0 0 4px 0;
+    font-size: 1.2rem;
+}
+
+.status-banner p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.status-ikon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.status-lunas {
+    background: #e6f4ea;
+    border: 1px solid #34a853;
+    color: #137333;
+}
+
+.status-lunas .status-ikon {
+    background: #34a853;
+    color: #fff;
+}
+
+.status-menunggu {
+    background: #fef7e0;
+    border: 1px solid #fbbc04;
+    color: #8a5a00;
+}
+
+.status-menunggu .status-ikon {
+    background: #fbbc04;
+    color: #fff;
+}
+
+.info-pesanan,
+.rincian-item {
     background: #fff;
     padding: 16px 20px;
     border-radius: 8px;
@@ -6,7 +80,9 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.info-pesanan h2 {
+.info-pesanan h2,
+.rincian-item h3 {
+    margin-top: 0;
     margin-bottom: 10px;
 }
 
@@ -36,18 +112,65 @@ main th {
     background: #f4f4f4;
 }
 
-.btn-cetak {
-    padding: 8px 16px;
+.aksi-pembayaran {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+}
+
+.btn-cetak,
+.btn-aksi {
+    padding: 9px 16px;
+    border-radius: 6px;
     cursor: pointer;
-    margin-top: 10px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: inline-block;
+    border: 1px solid transparent;
+}
+
+.btn-cetak {
+    background: #b10a0aec;
+    color: #fff;
+}
+
+.btn-cetak:hover {
+    background: #8f0808;
+}
+
+.btn-riwayat {
+    background: #fff;
+    color: #333;
+    border-color: #ccc;
+}
+
+.btn-riwayat:hover {
+    background: #f9f9f9;
+}
+
+.btn-beranda {
+    background: #f4f4f4;
+    color: #333;
+    border-color: #ddd;
+}
+
+.btn-beranda:hover {
+    background: #eaeaea;
 }
 
 @media print {
     aside,
     header,
     .nav-kembali,
-    .btn-cetak {
+    .btn-cetak,
+    .aksi-pembayaran {
         display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
     }
 
     .konten-utama {
@@ -56,7 +179,9 @@ main th {
         width: 100% !important;
     }
 
-    .info-pesanan {
+    .info-pesanan,
+    .rincian-item,
+    .status-banner {
         box-shadow: none;
         border: 1px solid #000;
     }
