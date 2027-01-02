@@ -1,3 +1,23 @@
+main {
+    display: block;
+    padding: 20px;
+}
+
+.nav-kembali {
+    padding: 0 12px 12px;
+}
+
+.nav-kembali a {
+    color: #b10a0aec;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-kembali a:hover {
+    text-decoration: underline;
+}
+
 .status-banner {
     display: flex;
     align-items: center;
@@ -51,7 +71,8 @@
     color: #fff;
 }
 
-.info-pesanan {
+.info-pesanan,
+.rincian-item {
     background: #fff;
     padding: 16px 20px;
     border-radius: 8px;
@@ -59,7 +80,9 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.info-pesanan h2 {
+.info-pesanan h2,
+.rincian-item h3 {
+    margin-top: 0;
     margin-bottom: 10px;
 }
 
@@ -109,8 +132,12 @@ main th {
 }
 
 .btn-cetak {
-    background: #333;
+    background: #b10a0aec;
     color: #fff;
+}
+
+.btn-cetak:hover {
+    background: #8f0808;
 }
 
 .btn-riwayat {
@@ -119,10 +146,18 @@ main th {
     border-color: #ccc;
 }
 
+.btn-riwayat:hover {
+    background: #f9f9f9;
+}
+
 .btn-beranda {
     background: #f4f4f4;
     color: #333;
     border-color: #ddd;
+}
+
+.btn-beranda:hover {
+    background: #eaeaea;
 }
 
 @media print {
@@ -134,6 +169,10 @@ main th {
         display: none !important;
     }
 
+    main {
+        padding: 0 !important;
+    }
+
     .konten-utama {
         margin: 0 !important;
         padding: 0 !important;
@@ -141,6 +180,7 @@ main th {
     }
 
     .info-pesanan,
+    .rincian-item,
     .status-banner {
         box-shadow: none;
         border: 1px solid #000;
