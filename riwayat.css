@@ -1,0 +1,63 @@
+.info-pesanan {
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.info-pesanan h2 {
+    margin-bottom: 10px;
+}
+
+.info-pesanan p {
+    margin: 4px 0;
+}
+
+.rincian-item table,
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin-bottom: 16px;
+}
+
+.rincian-item th,
+.rincian-item td,
+main th,
+main td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.rincian-item th,
+main th {
+    background: #f4f4f4;
+}
+
+.btn-cetak {
+    padding: 8px 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+@media print {
+    aside,
+    header,
+    .nav-kembali,
+    .btn-cetak {
+        display: none !important;
+    }
+
+    .konten-utama {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .info-pesanan {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}
