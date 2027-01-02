@@ -53,7 +53,7 @@ unset($_SESSION['error']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Pesanan</title>
+    <title>Status Pembayaran</title>
     <link rel="stylesheet" href="menu.css">
     <link rel="stylesheet" href="riwayat.css">
 </head>
@@ -74,6 +74,24 @@ unset($_SESSION['error']);
         </header>
 
         <main>
+            <?php if ($data_pesanan['status_pembayaran'] === 'lunas'): ?>
+                <section class="status-banner status-lunas">
+                    <div class="status-ikon">&#10003;</div>
+                    <div>
+                        <h2>Pembayaran Berhasil!</h2>
+                        <p>Pesananmu sedang diteruskan ke dapur</p>
+                    </div>
+                </section>
+            <?php elseif ($data_pesanan['status_pembayaran'] === 'menunggu'): ?>
+                <section class="status-banner status-menunggu">
+                    <div class="status-ikon">!</div>
+                    <div>
+                        <h2>Menunggu Pembayaran</h2>
+                        <p>Silakan selesaikan pembayaran di kasir / QRIS</p>
+                    </div>
+                </section>
+            <?php endif; ?>
+
             <section class="info-pesanan">
                 <h2>Detail Pesanan</h2>
                 <p><strong>Kode Pesanan:</strong> <?= htmlspecialchars($data_pesanan['kode_pesanan']); ?></p>
